@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SQLApp.Model"
+             x:Class="SQLApp.View.ProdutoPage"
+             Title="Cadastro de Produtos">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="8">
+
+            <Label Text="Código do Produto:"/>
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="txCodigo" Placeholder="Código" Keyboard="Numeric" WidthRequest="120"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Nome do Produto:"/>
+            <Entry x:Name="txNome" Placeholder="Nome do produto (máx. 50)" MaxLength="50"/>
+
+            <Label Text="Tipo:"/>
+            <Entry x:Name="txTipo" Placeholder="Ex.: Alimento, Bebida, Limpeza..." MaxLength="50"/>
+
+            <Label Text="Preço (R$):"/>
+            <Entry x:Name="txPreco" Placeholder="Ex.: 12,50" Keyboard="Numeric"/>
+
+            <Label Text="Quantidade em Estoque:"/>
+            <Entry x:Name="txEstoque" Placeholder="Ex.: 100" Keyboard="Numeric"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,10">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked" BackgroundColor="DarkRed"/>
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar produto por nome ou tipo..."
+                       TextChanged="sbBusca_TextChanged"/>
+
+            <CollectionView x:Name="cvProdutos"
+                            SelectionMode="Single"
+                            SelectionChanged="cvProdutos_SelectionChanged"
+                            HeightRequest="300">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="70,200,130,100,90" BackgroundColor="DarkGray" Padding="5">
+                        <Label Grid.Column="0" Text="CÓD." FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="NOME" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="TIPO" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="PREÇO" FontAttributes="Bold"/>
+                        <Label Grid.Column="4" Text="ESTOQUE" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:CProduto">
+                        <Grid ColumnDefinitions="70,200,130,100,90" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoProduto}"/>
+                            <Label Grid.Column="1" Text="{Binding NomeProduto}"/>
+                            <Label Grid.Column="2" Text="{Binding Tipo}"/>
+                            <Label Grid.Column="3" Text="{Binding Preco, StringFormat='{0:C}'}"/>
+                            <Label Grid.Column="4" Text="{Binding QtdEstoque}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum produto cadastrado." Padding="5"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

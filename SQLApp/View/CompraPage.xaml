@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SQLApp.Model"
+             x:Class="SQLApp.View.CompraPage"
+             Title="Compras">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="8">
+
+            <!-- ===================== COMPRA ===================== -->
+            <Label Text="Compra" FontSize="22" FontAttributes="Bold"/>
+
+            <Label Text="Código da Compra:"/>
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="txCodigoCompra" Placeholder="Código" Keyboard="Numeric" WidthRequest="120"/>
+                <Button x:Name="btConsultarCompra" Text="Consultar" Clicked="btConsultarCompra_Clicked"/>
+                <Button x:Name="btNovaCompra" Text="Nova / Limpar" Clicked="btNovaCompra_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Cliente:"/>
+            <Picker x:Name="pkCliente" Title="Selecione o cliente"/>
+
+            <Label Text="Data da Compra:"/>
+            <DatePicker x:Name="dpData" Format="dd/MM/yyyy"/>
+
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Valor Total:" FontAttributes="Bold" FontSize="18"/>
+                <Label x:Name="lbTotal" Text="R$ 0,00" FontAttributes="Bold" FontSize="18"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,5">
+                <Button x:Name="btIncluirCompra" Text="Incluir Compra" Clicked="btIncluirCompra_Clicked"/>
+                <Button x:Name="btAlterarCompra" Text="Alterar Compra" Clicked="btAlterarCompra_Clicked"/>
+                <Button x:Name="btExcluirCompra" Text="Excluir Compra" Clicked="btExcluirCompra_Clicked" BackgroundColor="DarkRed"/>
+            </HorizontalStackLayout>
+
+            <!-- ===================== ITENS DA COMPRA ===================== -->
+            <Border Padding="10" Margin="0,10" Stroke="Gray" StrokeThickness="1">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Itens da Compra" FontSize="22" FontAttributes="Bold"/>
+                    <Label x:Name="lbCompraSelecionada" Text="Nenhuma compra selecionada. Inclua ou selecione uma compra."
+                           TextColor="DarkOrange"/>
+
+                    <Label Text="Código do Item:"/>
+                    <Entry x:Name="txCodigoItem" IsReadOnly="True" Placeholder="(selecione um item na lista)" WidthRequest="200" HorizontalOptions="Start"/>
+
+                    <Label Text="Produto:"/>
+                    <Picker x:Name="pkProduto" Title="Selecione o produto"/>
+
+                    <Label Text="Quantidade:"/>
+                    <Entry x:Name="txQuantidade" Placeholder="Ex.: 2" Keyboard="Numeric" WidthRequest="200" HorizontalOptions="Start"/>
+
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,5">
+                        <Button x:Name="btIncluirItem" Text="Adicionar Item" Clicked="btIncluirItem_Clicked"/>
+                        <Button x:Name="btAlterarItem" Text="Alterar Item" Clicked="btAlterarItem_Clicked"/>
+                        <Button x:Name="btExcluirItem" Text="Excluir Item" Clicked="btExcluirItem_Clicked" BackgroundColor="DarkRed"/>
+                        <Button x:Name="btLimparItem" Text="Limpar" Clicked="btLimparItem_Clicked"/>
+                    </HorizontalStackLayout>
+
+                    <CollectionView x:Name="cvItens"
+                                    SelectionMode="Single"
+                                    SelectionChanged="cvItens_SelectionChanged"
+                                    HeightRequest="200">
+                        <CollectionView.Header>
+                            <Grid ColumnDefinitions="60,220,100,60,110" BackgroundColor="DarkGray" Padding="5">
+                                <Label Grid.Column="0" Text="ITEM" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="PRODUTO" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="PREÇO" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Text="QTD" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" Text="PARCIAL" FontAttributes="Bold"/>
+                            </Grid>
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="model:CItemCompraView">
+                                <Grid ColumnDefinitions="60,220,100,60,110" Padding="5">
+                                    <Label Grid.Column="0" Text="{Binding CodigoItem}"/>
+                                    <Label Grid.Column="1" Text="{Binding NomeProduto}"/>
+                                    <Label Grid.Column="2" Text="{Binding Preco, StringFormat='{0:C}'}"/>
+                                    <Label Grid.Column="3" Text="{Binding Quantidade}"/>
+                                    <Label Grid.Column="4" Text="{Binding ValorParcial, StringFormat='{0:C}'}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.EmptyView>
+                            <Label Text="Nenhum item nesta compra." Padding="5"/>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===================== LISTA DE COMPRAS ===================== -->
+            <Label Text="Compras Cadastradas" FontSize="22" FontAttributes="Bold"/>
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar compras pelo nome do cliente..."
+                       TextChanged="sbBusca_TextChanged"/>
+
+            <CollectionView x:Name="cvCompras"
+                            SelectionMode="Single"
+                            SelectionChanged="cvCompras_SelectionChanged"
+                            HeightRequest="250">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="70,110,220,120" BackgroundColor="DarkGray" Padding="5">
+                        <Label Grid.Column="0" Text="CÓD." FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="DATA" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="CLIENTE" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="TOTAL" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:CCompraView">
+                        <Grid ColumnDefinitions="70,110,220,120" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoCompra}"/>
+                            <Label Grid.Column="1" Text="{Binding DataCompra, StringFormat='{0:dd/MM/yyyy}'}"/>
+                            <Label Grid.Column="2" Text="{Binding NomeCliente}"/>
+                            <Label Grid.Column="3" Text="{Binding ValorTotal, StringFormat='{0:C}'}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhuma compra cadastrada." Padding="5"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

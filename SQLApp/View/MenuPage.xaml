@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.MenuPage"
+             Title="Menu Principal">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center"
+                             MaximumWidthRequest="500">
+
+            <Label Text="SQLApp - Loja"
+                   FontSize="32" FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+            <Label Text="Banco de Dados Relacional com .NET MAUI + SQLite"
+                   FontSize="16" HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <Button x:Name="btClientes" Text="Cadastro de Clientes"
+                    FontSize="18" HeightRequest="60"
+                    Clicked="btClientes_Clicked"/>
+
+            <Button x:Name="btProdutos" Text="Cadastro de Produtos"
+                    FontSize="18" HeightRequest="60"
+                    Clicked="btProdutos_Clicked"/>
+
+            <Button x:Name="btCompras" Text="Compras"
+                    FontSize="18" HeightRequest="60"
+                    Clicked="btCompras_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

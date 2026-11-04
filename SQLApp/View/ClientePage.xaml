@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SQLApp.Model"
+             x:Class="SQLApp.View.ClientePage"
+             Title="Cadastro de Clientes">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="8">
+
+            <Label Text="Código do Cliente:"/>
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="txCodigo" Placeholder="Código" Keyboard="Numeric" WidthRequest="120"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Nome:"/>
+            <Entry x:Name="txNome" Placeholder="Nome do cliente (máx. 50)" MaxLength="50"/>
+
+            <Label Text="RG:"/>
+            <Entry x:Name="txRG" Placeholder="Somente números (máx. 10 dígitos)" Keyboard="Numeric" MaxLength="10"/>
+
+            <Label Text="Telefone:"/>
+            <Entry x:Name="txTelefone" Placeholder="(54)99999-9999" Keyboard="Telephone" MaxLength="14"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,10">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked" BackgroundColor="DarkRed"/>
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar cliente por nome..."
+                       TextChanged="sbBusca_TextChanged"/>
+
+            <CollectionView x:Name="cvClientes"
+                            SelectionMode="Single"
+                            SelectionChanged="cvClientes_SelectionChanged"
+                            HeightRequest="300">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="70,220,120,150" BackgroundColor="DarkGray" Padding="5">
+                        <Label Grid.Column="0" Text="CÓD." FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="NOME" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="RG" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="TELEFONE" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:CCliente">
+                        <Grid ColumnDefinitions="70,220,120,150" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoCliente}"/>
+                            <Label Grid.Column="1" Text="{Binding Nome}"/>
+                            <Label Grid.Column="2" Text="{Binding RG}"/>
+                            <Label Grid.Column="3" Text="{Binding Telefone}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum cliente cadastrado." Padding="5"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

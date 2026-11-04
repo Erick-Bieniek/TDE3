@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SQLApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SQLApp.View"
+    Title="SQLApp"
+    FlyoutBehavior="Flyout">
+
+    <!-- Menu lateral (flyout) + página de Menu Principal -->
+    <ShellContent
+        Title="Menu Principal"
+        ContentTemplate="{DataTemplate local:MenuPage}"
+        Route="Menu" />
+
+    <ShellContent
+        Title="Cadastro de Clientes"
+        ContentTemplate="{DataTemplate local:ClientePage}"
+        Route="Clientes" />
+
+    <ShellContent
+        Title="Cadastro de Produtos"
+        ContentTemplate="{DataTemplate local:ProdutoPage}"
+        Route="Produtos" />
+
+    <ShellContent
+        Title="Compras"
+        ContentTemplate="{DataTemplate local:CompraPage}"
+        Route="Compras" />
+
+</Shell>
